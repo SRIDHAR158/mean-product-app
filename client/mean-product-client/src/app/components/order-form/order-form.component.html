@@ -1,0 +1,51 @@
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow border-0">
+            <div class="card-body p-4">
+                <h3 class="text-primary fw-bold mb-4">
+                    {{ orderId ? 'Edit Order' : 'Create Order' }}
+                </h3>
+
+                <form [formGroup]="orderForm" (ngSubmit)="onSubmit()">
+
+                    <!-- User Dropdown -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">User</label>
+                        <select class="form-select" formControlName="userId">
+                            <option value="">Select User</option>
+                            <option *ngFor="let user of users" [value]="user.id">
+                                {{ user.username }}
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Products</label>
+                        <select class="form-select" formControlName="productIds" multiple size="2">
+                            <option *ngFor="let product of products" [ngValue]="product._id">
+                                {{ product.name }} - ₹{{ product.price }}
+                            </option>
+                        </select>
+                        <small class="text-muted">Hold Ctrl (Windows) / Cmd (Mac) to select multiple</small>
+                    </div>
+
+                    <!-- Total Amount -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Total Amount</label>
+                        <input type="number" class="form-control" formControlName="totalAmount"
+                            placeholder="Enter total amount" />
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <button type="submit" class="btn btn-primary px-4">
+                            {{ orderId ? 'Update' : 'Save' }}
+                        </button>
+                        <a routerLink="/dashboard/orders" class="btn btn-outline-secondary px-4">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

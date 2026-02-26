@@ -1,0 +1,13 @@
+.card {
+  max-width: 600px;
+  margin: auto;
+  border-radius: 12px;
+}
+
+h3 {
+  font-weight: 600;
+}
+
+button {
+  min-width: 100px;
+}

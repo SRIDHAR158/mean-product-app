@@ -1,0 +1,101 @@
+<div class="d-flex wrapper" [ngClass]="{ 'collapsed': isSidebarCollapsed }">
+
+    <!-- Sidebar -->
+    <div class="sidebar bg-dark text-white p-3">
+        <h4 class="text-center mb-4">Menu</h4>
+
+        <ul class="nav flex-column">
+
+            <li class="nav-item mb-2">
+                <a routerLink="products" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+                    class="nav-link sidebar-link">
+                    📦 Products
+                </a>
+            </li>
+
+            <li class="nav-item mb-2">
+                <a routerLink="orders" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+                    class="nav-link sidebar-link">
+                    🧾 Orders
+                </a>
+            </li>
+
+            <li class="nav-item mt-4">
+                <button class="btn btn-danger w-100" (click)="logout()">
+                    Logout
+                </button>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Area -->
+    <div class="main flex-grow-1 d-flex flex-column">
+
+        <!-- Top Navbar -->
+        <nav class="navbar navbar-light bg-white shadow-sm px-3">
+            <button class="btn btn-outline-primary" (click)="toggleSidebar()">☰</button>
+
+            <div class="ms-auto fw-semibold">
+                Hi, {{ username }}
+            </div>
+        </nav>
+
+        <div class="content p-4 bg-light flex-grow-1">
+
+            <!-- Weather Widget -->
+            <div class="card mb-4 p-1 shadow-sm">
+                <h5>🌤 Weather Info</h5>
+
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" placeholder="Enter city" value="Bangalore" #cityInput>
+                    <button class="btn btn-primary" (click)="fetchWeather(cityInput.value)">
+                        Get Weather
+                    </button>
+                </div>
+
+                <div *ngIf="weatherData" class="row text-center">
+                    <div class="col-6 mb-2">
+                        <div class="border rounded p-2 bg-light">
+                            <small class="text-muted">City</small>
+                            <div class="fw-semibold">{{ weatherData.name }}</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 mb-2">
+                        <div class="border rounded p-2 bg-light">
+                            <small class="text-muted">Temperature</small>
+                            <div class="fw-semibold">{{ weatherData.main.temp }} °C</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="border rounded p-2 bg-light">
+                            <small class="text-muted">Humidity</small>
+                            <div class="fw-semibold">{{ weatherData.main.humidity }}%</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="border rounded p-2 bg-light">
+                            <small class="text-muted">Condition</small>
+                            <div class="fw-semibold text-capitalize">
+                                {{ weatherData.weather[0].description }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div *ngIf="hasError" class="alert alert-danger">
+                    {{ errorMessage }}
+                </div>
+            </div>
+
+
+            <!-- Routed Content -->
+            <div class="content p-4 bg-light flex-grow-1">
+                <router-outlet></router-outlet>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,8 @@
+select[multiple] {
+    min-height: 140px;
+    padding: 6px;
+}
+
+select[multiple] option {
+    padding: 6px 10px;
+}

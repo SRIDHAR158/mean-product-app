@@ -1,0 +1,10 @@
+.order-table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.products-cell {
+    word-break: break-word;
+    white-space: normal;
+    max-width: 280px;
+}

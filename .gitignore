@@ -1,0 +1,25 @@
+# Node modules (client + server)
+node_modules/
+
+# Environment variables
+.env
+server/mean-product-api/.env
+
+# Angular build files
+dist/
+.angular/
+.tmp/
+out-tsc/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# IDE / Editors
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

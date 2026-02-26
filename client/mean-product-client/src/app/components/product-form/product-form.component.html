@@ -1,0 +1,39 @@
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow border-0">
+            <div class="card-body p-4">
+                <h3 class="text-primary fw-bold mb-4">
+                    {{ productId ? 'Edit Product' : 'Add Product' }}
+                </h3>
+
+                <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Product Name</label>
+                        <input type="text" class="form-control" formControlName="name"
+                            placeholder="Enter product name" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Price</label>
+                        <input type="number" class="form-control" formControlName="price" placeholder="Enter price" />
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Description</label>
+                        <textarea class="form-control" rows="3" formControlName="description"
+                            placeholder="Enter product description"></textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <button type="submit" class="btn btn-primary px-4">
+                            {{ productId ? 'Update' : 'Save' }}
+                        </button>
+                        <a routerLink="/dashboard/products" class="btn btn-outline-secondary px-4">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
