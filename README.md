@@ -251,6 +251,83 @@ The compiled files will be generated in the dist/ folder and can be served using
 
 ---------------------------------------------------------------------
 
+## Running the Project Locally
+
+This repository contains a full-stack MEAN application with separate frontend (Angular) and backend (Node.js + Express) projects.
+
+### Project Structure
+
+```
+mean-product-app/
+ ├── client/mean-product-client   # Angular frontend
+ ├── server/mean-product-api      # Node.js backend API
+ └── README.md
+```
+
+---
+
+## Prerequisites
+
+Make sure the following are installed on your system:
+
+* Node.js (v16+ recommended)
+* npm
+* Angular CLI (`npm install -g @angular/cli`)
+* MongoDB (running locally)
+* MySQL (running locally)
+
+---
+
+## ▶ Steps to Run the Application
+
+### 1️⃣ Start Backend (Node.js API)
+
+In your bash/CMD terminal:
+
+cd server/mean-product-api
+npm install
+npm start
+```
+
+Backend will run on:
+
+```
+http://localhost:3000
+```
+
+---
+
+### 2️⃣ Start Frontend (Angular App)
+
+In your second bash/CMD terminal:
+
+cd client/mean-product-client
+npm install
+npx ng serve
+```
+
+Frontend will run on:
+
+```
+http://localhost:4200
+```
+
+---
+
+## Usage
+
+1. Ensure backend server is running
+2. Start Angular frontend
+3. Open browser and navigate to:
+
+```
+http://localhost:4200
+```
+
+The Angular application will communicate with the Node.js API to perform CRUD operations on products.
+
+---------------------------------------------------------------------
+
 ## API Endpoints
 
 The backend exposes RESTful APIs for managing Products, Users, and Orders.  
@@ -476,32 +553,6 @@ Manual Test Checklist
 - Verify weather data loads correctly using the API key
 
 - Confirm proper error messages appear for invalid inputs
-
----------------------------------------------------------------------
-
-## Running the Project
-
-After cloning the repository:
-
-### 1️⃣ Start Backend (Node.js API)
-
-
-In your bash/CMD terminal:
-cd server/mean-product-api
-npm install
-npm start
-```
-
-### 2️⃣ Start Frontend (Angular App)
-
-In your bash/CMD terminal:
-cd client/mean-product-client
-npm install
-npx ng serve
-```
-
-Frontend runs on: http://localhost:4200
-Backend runs on: http://localhost:3000
 
 ---------------------------------------------------------------------
 
